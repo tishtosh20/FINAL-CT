@@ -6,7 +6,7 @@
   let buffer;
   let offset = 1;
   let active;
-  const ready = fetch('/bell.mp3')
+  const ready = fetch(new URL('../bell.mp3', window.location.href))
     .then(response => {
       if (!response.ok) throw new Error('Bell could not load');
       return response.arrayBuffer();

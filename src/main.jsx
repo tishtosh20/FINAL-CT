@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import Fish from './Fish.jsx';
 import './style.css';
 
+const baseUrl = import.meta.env.BASE_URL;
+const assetUrl = path => `${baseUrl}${String(path).replace(/^\/+/, '')}`;
+
 function App() {
   const [siteText, setSiteText] = useState(null);
   const [contentError, setContentError] = useState(false);
@@ -22,7 +25,7 @@ function App() {
     const context = new AudioContext({ latencyHint: 'interactive' });
     const sound = bell.current;
     sound.context = context;
-    sound.ready = fetch('/bell.mp3')
+    sound.ready = fetch(assetUrl('bell.mp3'))
       .then(response => {
         if (!response.ok) throw new Error('Bell could not load');
         return response.arrayBuffer();
@@ -40,7 +43,7 @@ function App() {
         sound.offset = Math.max(first / buffer.sampleRate, onset / buffer.sampleRate - 0.005);
       })
       .catch(error => console.warn('Bell audio:', error));
-    music.ready = fetch('/meditation-khama.mp3')
+    music.ready = fetch(assetUrl('meditation-khama.mp3'))
       .then(response => {
         if (!response.ok) throw new Error('Music could not load');
         return response.arrayBuffer();
@@ -77,7 +80,7 @@ function App() {
   // Shared with the member pages. Edit public/site-text.json to change wording.
   useEffect(() => {
     let cancelled = false;
-    fetch('/site-text.json', { cache: 'no-store' })
+    fetch(assetUrl('site-text.json'), { cache: 'no-store' })
       .then(response => {
         if (!response.ok) throw new Error('Could not load site-text.json');
         return response.json();
@@ -185,7 +188,7 @@ function App() {
   return (
     <main className={`landing${leaving ? ' leaving' : ''}${inService ? ' in-service' : ''}`}>
       {inService ? (
-        <iframe className="service-frame" src="/service/index.html" title={siteText?.landing.serviceTitle} />
+        <iframe className="service-frame" src={assetUrl('service/index.html')} title={siteText?.landing.serviceTitle} />
       ) : (
         <section className="title-stage" aria-label={siteText?.landing.pageLabel}>
           <Fish paused={leaving} />
@@ -193,7 +196,7 @@ function App() {
             <>
               <h1>{siteText.brand.name}</h1>
               <p className="tagline">{siteText.landing.tagline}</p>
-              <a className="login-button" href="/service/index.html" onClick={enter}>
+              <a className="login-button" href={assetUrl('service/index.html')} onClick={enter}>
                 {siteText.landing.login}
               </a>
             </>

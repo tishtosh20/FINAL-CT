@@ -40,7 +40,7 @@ function Brain() {
         }
       });
     }
-    new GLTFLoader().load('/brain.glb', gltf => {
+    new GLTFLoader().load(`${import.meta.env.BASE_URL}brain.glb`, gltf => {
       if (disposed) { dispose(gltf.scene); return; }
       model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);

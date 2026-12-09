@@ -25,7 +25,7 @@ function layout(content) {
         </nav>
 
         <div class="database-account">
-          <img src="${t('account.avatar')}" alt="">
+          <img src="${asset(text('account.avatar'))}" alt="">
           <div>
             <strong>${t('account.username')}</strong>
             <span>${t('account.plan')}</span>
@@ -83,7 +83,7 @@ function loginView() {
 
 function homeView() {
   return layout(`
-    <iframe class="home-guppy" src="/fish.html" title="Swimming guppy" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe class="home-guppy" src="${asset('fish.html')}" title="Swimming guppy" tabindex="-1" aria-hidden="true"></iframe>
     <div class="member-home">
       <p class="home-eyebrow">${t('home.eyebrow')}</p>
       <h1>${t('home.heading', copy.account)}</h1>
@@ -373,7 +373,7 @@ function scienceView() {
       <section class="science-intro">
         <div class="brain-panel">
           <h2>${t('science.viewerTitle')}</h2>
-          <iframe class="brain-viewer" src="/brain.html" title="${t('science.modelLabel')}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+          <iframe class="brain-viewer" src="${asset('brain.html')}" title="${t('science.modelLabel')}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
           <p>${t('science.viewerHint')}</p>
           <p class="brain-credit"><a href="https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb" target="_blank" rel="noopener noreferrer">${t('science.modelCredit')}</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
         </div>

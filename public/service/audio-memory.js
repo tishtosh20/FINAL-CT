@@ -29,10 +29,12 @@ let currentCue = -1;
 let restoredMode = false;
 let goldGlow, blueGlow, lavenderGlow, yellowGlow;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const siteRoot = new URL('../', window.location.href);
+const asset = path => new URL(String(path).replace(/^\/+/, ''), siteRoot).href;
 
 function preload() {
   records = loadJSON("./memories.json");
-  copy = loadJSON("/site-text.json");
+  copy = loadJSON(asset("site-text.json"));
 }
 
 function setup() {
@@ -92,7 +94,7 @@ function setLoadingState(message = copy.sensory.loadingAudio) {
 function loadMemorySound(attempt = 0) {
   setLoadingState(attempt ? copy.sensory.retryingAudio : copy.sensory.loadingAudio);
   statusText.textContent = attempt ? copy.sensory.retryingAudio : copy.loading.message;
-  song = loadSound(memory.audio, prepareSound, (error) => {
+  song = loadSound(asset(memory.audio), prepareSound, (error) => {
     console.error(`Memory audio load attempt ${attempt + 1} failed:`, memory.audio, error);
     if (attempt < 2) {
       setTimeout(() => loadMemorySound(attempt + 1), 450 * (attempt + 1));

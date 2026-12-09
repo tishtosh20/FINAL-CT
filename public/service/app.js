@@ -3,6 +3,7 @@
 // STYLES:  ./styles.css
 
 const app = document.querySelector('#app');
+const siteRoot = new URL('../', window.location.href);
 let copy;
 let memories = [];
 let current = 'login';
@@ -21,6 +22,10 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, character => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]
   ));
+}
+
+function asset(path) {
+  return new URL(String(path).replace(/^\/+/, ''), siteRoot).href;
 }
 
 // {username} and {name} are replaced with the account fields from the same JSON.
@@ -302,7 +307,7 @@ async function loadContent() {
   app.innerHTML = `<div class="data-loading" role="status">${copy ? t('loading.message') : 'Loading…'}</div>`;
   try {
     const [siteText, records] = await Promise.all([
-      loadJSON('/site-text.json'),
+      loadJSON(asset('site-text.json')),
       loadJSON('./memories.json'),
     ]);
     validateCopy(siteText);

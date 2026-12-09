@@ -144,7 +144,7 @@ export default function Fish({ paused }) {
     }
 
     new GLTFLoader().load(
-      "/guppy_fish.glb",
+      `${import.meta.env.BASE_URL}guppy_fish.glb`,
       (gltf) => {
         model = gltf.scene;
         if (stopped) {
