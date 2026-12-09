@@ -1,0 +1,329 @@
+[
+  {
+    "id": "0612-001",
+    "date": "2042-06-12",
+    "title": "Time in Class",
+    "category": "Everyday",
+    "tone": "Positive",
+    "text": "Takis Takis Takis Takis Takis Takis Takis Takis Takis Takis Takis Takis Takis Takis",
+    "state": "Available",
+    "audio": "/audio/chips.m4a",
+    "sensory": true,
+    "figures": 1,
+    "playback": {
+      "muffle": 1300,
+      "extraMuffle": 1000,
+      "volume": 1.0,
+      "echoVolume": 0.04,
+      "limiterThreshold": -3,
+      "shapeSize": 220
+    },
+    "wordCues": [
+      {
+        "at": 5,
+        "word": "Takis.. takis.. takis..",
+        "x": 30,
+        "y": 31
+      },
+      {
+        "at": 10,
+        "word": "yummy",
+        "x": 66,
+        "y": 43
+      },
+      {
+        "at": 20,
+        "word": "ugh this project..",
+        "x": 37,
+        "y": 62
+      }
+    ]
+  },
+  {
+    "id": "0609-002",
+    "date": "2042-06-09",
+    "title": "Walking home",
+    "category": "Everyday",
+    "tone": "Neutral",
+    "text": "Super cool pegion, usual piss smell, a lot of noise, really cute fluffy dogs and some sun.",
+    "state": "Available"
+  },
+  {
+    "id": "0604-003",
+    "date": "2042-06-04",
+    "title": "A Call with Mom and Dad",
+    "category": "Family",
+    "tone": "Positive",
+    "text": "Embarassing conversation..",
+    "state": "Available",
+    "sensory": true,
+    "audio": "/audio/family-call.m4a",
+    "wordCues": [
+      {
+        "at": 19,
+        "word": "How did you get that?",
+        "x": 30,
+        "y": 31
+      },
+      {
+        "at": 30,
+        "word": "He's laughing",
+        "x": 66,
+        "y": 43
+      },
+      {
+        "at": 60,
+        "word": "Mom's Explaining",
+        "x": 37,
+        "y": 62
+      },
+      {
+        "at": 128,
+        "word": "“Promise you won’t make fun of me.”",
+        "x": 62,
+        "y": 30
+      },
+      {
+        "at": 168,
+        "word": "I can tell he wants to make fun of me.",
+        "x": 29,
+        "y": 48
+      },
+      {
+        "at": 208,
+        "word": "Mom promises they wont make fun of me.",
+        "x": 64,
+        "y": 61
+      },
+      {
+        "at": 248,
+        "word": "She reminds me how good they’ve been to me.",
+        "x": 42,
+        "y": 33
+      },
+      {
+        "at": 288,
+        "word": "I say yes.",
+        "x": 61,
+        "y": 48
+      }
+    ],
+    "warmParticles": true
+  },
+  {
+    "id": "0528-004",
+    "date": "2042-05-28",
+    "title": "Jazz by the pier",
+    "category": "Personal",
+    "tone": "Positive",
+    "text": "Random jazz music on my walk home. I stopped to listen for a while. It was a nice day.",
+    "state": "Available",
+    "audio": "/audio/pier-walk.mp3",
+    "sensory": true,
+    "figures": 1,
+    "figureColor": "purple",
+    "waveLines": true,
+    "playback": {
+      "muffle": 1000,
+      "extraMuffle": 8000,
+      "volume": 1.2,
+      "echoVolume": 0.04,
+      "limiterThreshold": -3
+    },
+    "wordCues": [
+      {
+        "at": 5,
+        "word": "Jazz music",
+        "x": 30,
+        "y": 31
+      },
+      {
+        "at": 15,
+        "word": "I stopped to listen for a while.",
+        "x": 66,
+        "y": 43
+      },
+      {
+        "at": 25,
+        "word": "It was a nice day.",
+        "x": 37,
+        "y": 62
+      }
+    ]
+  },
+  {
+    "id": "0519-005",
+    "date": "2042-05-19",
+    "title": "Attending Class",
+    "category": "Everyday",
+    "tone": "Neutral",
+    "state": "Available",
+    "text": "I was in"
+  },
+  {
+    "id": "0508-006",
+    "date": "2042-05-08",
+    "title": "Call on the way to class",
+    "category": "Everyday",
+    "tone": "Elevated distress",
+    "text": "I called a friend while taking a different route to class because someone who had made me uncomfortable before started following me. I waited until he left, then stayed on the phone until I arrived.",
+    "restoredText": "I changed the route because it was more scenic.",
+    "audit": {
+      "sponsor": "Meridian Industries",
+      "policy": "Reduce attribution of public safety failures",
+      "edit": "Reframe harassment and pursuit as a misunderstanding and personal overwhelm",
+      "disclosure": "Contextual harmonization"
+    },
+    "sensory": true,
+    "audio": "/audio/friend-call.mp3",
+    "figures": 2,
+    "restoredAudioVisualizer": true,
+    "restoredPlayback": {
+      "motionSpeed": 0.35,
+      "reaction": 0.16,
+      "particleCount": 32,
+      "rings": 6
+    },
+    "restoredWordCues": [
+      {
+        "at": 3,
+        "word": "I’m going to be a little late.",
+        "x": 32,
+        "y": 58,
+        "duration": 5
+      },
+      {
+        "at": 12,
+        "word": "I’m just walking a different way.",
+        "x": 65,
+        "y": 30,
+        "duration": 5
+      },
+      {
+        "at": 21,
+        "word": "just a more scenic route.",
+        "x": 35,
+        "y": 37,
+        "duration": 5
+      },
+      {
+        "at": 29,
+        "word": "weather was nice and I wanted to enjoy it.",
+        "x": 61,
+        "y": 57,
+        "duration": 5
+      },
+      {
+        "at": 37,
+        "word": "I like this street way more anyway.",
+        "x": 39,
+        "y": 60,
+        "duration": 5
+      }
+    ],
+    "wordCues": [
+      {
+        "at": 3,
+        "word": "I’m going to be a little late.",
+        "x": 32,
+        "y": 58,
+        "duration": 5
+      },
+      {
+        "at": 12,
+        "word": "I’m going around.",
+        "x": 65,
+        "y": 30,
+        "duration": 5
+      },
+      {
+        "at": 21,
+        "word": "This man... he said things before.",
+        "x": 35,
+        "y": 37,
+        "duration": 5
+      },
+      {
+        "at": 29,
+        "word": "He actually started walking behind me.",
+        "x": 61,
+        "y": 57,
+        "duration": 5
+      },
+      {
+        "at": 37,
+        "word": "Had to go the other way.",
+        "x": 39,
+        "y": 60,
+        "duration": 5
+      },
+      {
+        "at": 45,
+        "word": "Im so done with this.",
+        "x": 65,
+        "y": 34,
+        "duration": 5
+      },
+      {
+        "at": 54,
+        "word": "That was my normal way to class.",
+        "x": 35,
+        "y": 32,
+        "duration": 5
+      },
+      {
+        "at": 61,
+        "word": "Stay on the phone until I get there?",
+        "x": 59,
+        "y": 57,
+        "duration": 5
+      },
+      {
+        "at": 67,
+        "word": "Yeah. I’m here.",
+        "x": 46,
+        "y": 48,
+        "duration": 5
+      }
+    ],
+    "distress": true,
+    "flagged": true,
+    "state": "Available"
+  },
+  {
+    "id": "0422-007",
+    "date": "2042-04-22",
+    "title": "Laughing Fit",
+    "category": "Personal",
+    "tone": "Positive",
+    "text": "Just couldn't stop laughing and neither could Eva.",
+    "state": "Available",
+    "audio": "/audio/eva-laughing.m4a",
+    "wordCues": [
+      {
+        "at": 19,
+        "word": "Tia stop saying that.",
+        "x": 30,
+        "y": 31
+      },
+      {
+        "at": 30,
+        "word": "Why are you laughing?",
+        "x": 66,
+        "y": 43
+      }
+    ],
+    "sensory": true,
+    "equalFigures": true,
+    "bigYellowParticles": true
+  },
+  {
+    "id": "0416-008",
+    "date": "2042-04-16",
+    "title": "Walking through the old neighborhood",
+    "category": "Places",
+    "tone": "Neutral",
+    "text": "The corner store had changed its sign. I walked past our old building and recognized the uneven step before the door.",
+    "state": "Available"
+  }
+]

@@ -1,0 +1,34 @@
+/* Edit the background, text style, and buttons here. */
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { color: #ebd5c3; background: radial-gradient(ellipse at 42% 45%, #382c40, #241b2d 55%, #140f1b); }
+canvas { display: block; }
+header { position: absolute; top: 24px; left: 26px; right: 26px; display: flex; justify-content: space-between; gap: 15px; color: #c7b5bc99; font: 8px monospace; letter-spacing: .18em; pointer-events: none; }
+#status { position: absolute; top: 52px; left: 26px; right: 26px; color: #c8b8c080; font: italic 12px Georgia, serif; pointer-events: none; }
+footer { position: absolute; bottom: 12px; left: 26px; right: 26px; }
+.track { height: 1px; background: #e5d9dc16; margin-bottom: 16px; }
+#progress { width: 0; height: 100%; background: #d7c2b277; }
+nav { display: flex; align-items: center; justify-content: center; gap: 26px; padding: 10px 0; }
+button { background: transparent; border: 0; padding: 12px 0; font: 9px monospace; letter-spacing: .04em; color: #d0bcc7aa; cursor: pointer; }
+#play { min-width: 120px; background: #ead2bc; border: 0; border-radius: 30px; padding: 13px 20px; color: #362331; }
+button:disabled { opacity: .4; cursor: wait; }
+#play[aria-busy="true"] { position: relative; padding-left: 34px; }
+#play[aria-busy="true"]::before { content: ""; position: absolute; left: 15px; top: 50%; width: 10px; height: 10px; margin-top: -6px; border: 1px solid #694c5b55; border-top-color: #694c5b; border-radius: 50%; animation: audio-loading .8s linear infinite; }
+@keyframes audio-loading { to { transform: rotate(360deg); } }
+button:focus-visible { outline: 2px solid #c6e9e6; outline-offset: 4px; }
+@media(max-width:500px) { nav { gap: 13px; } button { font-size: 8px; } }
+
+/* The fragment floats above the p5 canvas; only this small element blurs. */
+#fragment {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  width: min(320px, 48%);
+  color: #f8edd8;
+  font: italic 23px/1.5 Georgia, serif;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body { box-sizing: border-box; border: 1px solid #6b526a; border-radius: 5px; }

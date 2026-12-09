@@ -1,0 +1,18 @@
+Khama — 3D model attribution
+
+“Guppy Fish” by BlueMesh
+Author: https://sketchfab.com/VapTor
+Source: https://sketchfab.com/3d-models/guppy-fish-21e14e4b961e406385539f79eacdb1dc
+License: Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptations: scaled, reoriented, eyes resized and attached to the head bone, custom swimming paths.
+
+Human Brain — 3DRT STUDIOS (Hanako.com), hosted interactive Sketchfab embed.
+https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Model unchanged. Download availability and license verified through Sketchfab API.
+
+Local brain model: brain.glb derived from human_brain.glb. Legacy specular/glossiness material converted to metallic/roughness, retaining base color and normal textures. Geometry unchanged.
+
+p5.js 1.11.11 and bundled p5.sound, locally vendored from the official p5 npm distribution via jsDelivr. Library license notices are retained in the source files. https://p5js.org/

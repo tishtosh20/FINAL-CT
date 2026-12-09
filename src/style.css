@@ -1,0 +1,499 @@
+:root {
+  font-family:'DM Sans',sans-serif;
+  color:#fff0de;
+  background:#20151f;
+  font-synthesis:none
+}
+
+* {
+  box-sizing:border-box
+}
+
+html {
+  scroll-behavior:smooth
+}
+
+body {
+  margin:0
+}
+
+a {
+  color:inherit;
+  text-decoration:none
+}
+
+button {
+  font:inherit;
+  cursor:pointer
+}
+
+a:focus-visible,button:focus-visible {
+  outline:2px solid #ffe6c5;
+  outline-offset:7px
+}
+
+.landing {
+  background:#20151f
+}
+
+.title-stage {
+  height:100svh;
+  min-height:650px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 46%,#382330,#160f18)
+}
+
+.scene {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none
+}
+
+h1 {
+  position:absolute;
+  left:50%;
+  top:45%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  font-family:'Miss Fajardose',cursive;
+  font-size:clamp(170px,26vw,390px);
+  line-height:1;
+  font-weight:400;
+  letter-spacing:-.025em;
+  color:#ffe6c5;
+  pointer-events:none;
+  z-index:2
+}
+
+.scroll-cue {
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  font-size:9px;
+  letter-spacing:.2em;
+  z-index:4;
+  color:#d5b8bc
+}
+
+.scroll-cue span {
+  font-size:26px
+}
+
+.motion {
+  position:absolute;
+  bottom:43px;
+  right:4%;
+  background:none;
+  border:0;
+  font-size:10px;
+  color:#d5b8bc;
+  z-index:4
+}
+
+.entry-stage {
+  min-height:80svh;
+  position:relative;
+  padding:120px 24px 110px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#291b28
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:.22em;
+  color:#e2c8c5;
+  margin:0 0 28px
+}
+
+h2 {
+  font-family:Georgia,serif;
+  font-size:clamp(40px,6vw,80px);
+  font-weight:400;
+  letter-spacing:-.05em;
+  line-height:1.08;
+  margin:0 0 28px
+}
+
+.intro {
+  font-size:14px;
+  line-height:1.8;
+  color:#e2c8c5;
+  margin:0 0 35px
+}
+
+.enter {
+  display:inline-block;
+  padding:17px 40px;
+  color:#251422;
+  background:#ffe6c5;
+  border:1px solid #ffe6c5;
+  border-radius:2px;
+  font-size:12px;
+  transition:background .2s
+}
+
+.enter:hover {
+  background:#f4cfac
+}
+
+.entry-footer {
+  position:absolute;
+  bottom:25px;
+  left:5%;
+  width:90%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#e2c8c5;
+  font-size:8px;
+  letter-spacing:.1em
+}
+
+.entry-footer button {
+  border:0;
+  background:none;
+  color:inherit;
+  font-size:10px
+}
+
+.fallback {
+  position:absolute;
+  top:20%;
+  left:10%;
+  font-family:Georgia,serif;
+  color:#d5b8bc
+}
+
+@media(max-width:700px) {
+  .title-stage {
+    min-height:620px
+  }
+
+  h1 {
+    font-size:200px;
+    top:43%
+  }
+
+  .motion {
+    bottom:18px;
+    right:20px;
+    font-size:9px
+  }
+
+  .scroll-cue {
+    bottom:55px
+  }
+
+  .entry-stage {
+    min-height:650px;
+    padding:90px 24px
+  }
+
+  .modal {
+    padding:30px
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto
+  }
+
+  * {
+    transition:none!important;
+    animation:none!important
+  }
+
+}
+
+.scene canvas {
+  display:block;
+  width:100%;
+  height:100%
+}
+
+.credits {
+  position:relative;
+  letter-spacing:normal;
+  font-size:10px
+}
+
+.credits summary {
+  cursor:pointer
+}
+
+.credits p {
+  position:absolute;
+  right:0;
+  bottom:20px;
+  width:280px;
+  background:#382330;
+  padding:20px;
+  line-height:1.7;
+  box-shadow:0 5px 30px #0001
+}
+
+.credits a {
+  text-decoration:underline
+}
+
+/* Warm halo and depth for the main wordmark. */
+.title-stage h1  {
+  text-shadow: 0 0 8px rgba(255, 232, 204, 0.65), 0 0 28px rgba(255, 198, 152, 0.45), 0 0 70px rgba(237, 147, 150, 0.32), 0 12px 26px rgba(0, 0, 0, 0.65);
+}
+
+/* A single-screen entrance with a login link into the service. */
+html, body, #root  {
+  height: 100%;
+}
+
+.landing  {
+  height: 100svh;
+  overflow: hidden;
+}
+
+.title-stage  {
+  height: 100svh;
+  min-height: 0;
+}
+
+.title-link  {
+  pointer-events: auto;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.title-link:hover  {
+  filter: brightness(1.12);
+}
+
+.title-link:focus-visible  {
+  outline-offset: 16px;
+  border-radius: 8px;
+}
+
+.tap-cue  {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #d5b8bc;
+  font-size: 10px;
+  letter-spacing: .18em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.title-stage .credits  {
+  position: absolute;
+  left: 4%;
+  bottom: 43px;
+  z-index: 4;
+  color: #d5b8bc;
+}
+
+.title-stage .credits p  {
+  left: 0;
+  right: auto;
+  max-width: 80vw;
+}
+
+.transition-cover  {
+  position: fixed;
+  inset: 0;
+  background: #160f18;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 700ms ease-in-out;
+}
+
+.leaving .transition-cover  {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.title-stage h1  {
+  transition: filter 700ms ease, opacity 700ms ease;
+}
+
+.leaving .title-stage h1  {
+  filter: blur(8px);
+  opacity: .25;
+}
+
+@media (max-width: 700px)  {
+  .title-stage  {
+    min-height: 0;
+  }
+
+  .title-stage .credits  {
+    bottom: 18px;
+    left: 20px;
+    font-size: 9px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce)  {
+  .transition-cover, .title-stage h1  {
+    transition: none;
+  }
+
+}
+
+.tagline  {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  width: calc(100% - 40px);
+  text-align: center;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(11px, 1.1vw, 15px);
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: #e2c8c5;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 700px)  {
+  .tagline  {
+    top: 54%;
+    font-size: 11px;
+    letter-spacing: .02em;
+  }
+
+}
+
+.login-button  {
+  position: absolute;
+  top: calc(59% + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  min-width: 132px;
+  padding: 13px 30px;
+  text-align: center;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: #ffe6c5;
+  border: 1px solid rgba(255, 230, 197, .5);
+  border-radius: 3px;
+  background: rgba(255, 230, 197, .04);
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.login-button:hover  {
+  background: rgba(255, 230, 197, .12);
+  border-color: #ffe6c5;
+}
+
+@media (max-width: 700px)  {
+  .login-button  {
+    top: calc(54% + 46px);
+  }
+
+}
+
+/* A compact, softly raised login button. */
+.login-button  {
+  min-width: 98px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  color: #392331;
+  border: 1px solid #ffe7cd;
+  background: linear-gradient(180deg, #fff1dc 0%, #efd0b4 70%, #dfb594 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .9), inset 0 -2px 3px rgba(120, 67, 45, .12), 0 4px 0 #a87b62, 0 7px 14px rgba(0, 0, 0, .4);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.login-button:hover  {
+  background: linear-gradient(180deg, #fff7e9 0%, #f5d9bf 70%, #e9c2a1 100%);
+  border-color: #fff0db;
+  transform: translate(-50%, -2px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 3px rgba(120, 67, 45, .12), 0 6px 0 #a87b62, 0 10px 18px rgba(0, 0, 0, .4);
+}
+
+.login-button:active  {
+  transform: translate(-50%, 3px);
+  box-shadow: inset 0 2px 4px rgba(120, 67, 45, .18), 0 1px 0 #a87b62, 0 3px 7px rgba(0, 0, 0, .3);
+}
+
+@media (prefers-reduced-motion: reduce)  {
+  .login-button  {
+    transition: none;
+  }
+
+}
+
+.login-button  {
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+}
+
+.sound-toggle  {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 4;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 230, 197, .22);
+  border-radius: 999px;
+  background: rgba(22, 15, 24, .35);
+  color: #e2c8c5;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.sound-toggle:hover  {
+  border-color: rgba(255, 230, 197, .55);
+}
+
+.sound-toggle:disabled  {
+  opacity: .5;
+  cursor: default;
+}
+
+/* The member page stays inside the app so the music is never restarted. */
+.service-frame  {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  border: 0;
+  background: #faf9f7;
+}
+
+.sound-toggle  {
+  position: fixed;
+  z-index: 5;
+}
+
+.in-service .sound-toggle  {
+  background: #faf9f7;
+  color: #674754;
+  border-color: #cab0a8;
+}

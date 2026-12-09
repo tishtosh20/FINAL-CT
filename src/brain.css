@@ -1,0 +1,4 @@
+html, body, #root { margin: 0; height: 100%; width: 100%; background: transparent; overflow: hidden; }
+.brain-scene { position: absolute; inset: 0; }
+.brain-scene canvas { display: block; touch-action: none; }
+.brain-status { position: absolute; inset: 40% 20px auto; color: #ddc4d4; text-align: center; font: 12px/1.7 monospace; pointer-events: none; }

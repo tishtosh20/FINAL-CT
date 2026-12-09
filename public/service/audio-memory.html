@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Khama / memory playback</title>
+  <link rel="stylesheet" href="audio-memory.css">
+  <script src="/vendor/p5.min.js"></script>
+  <script src="/vendor/p5.sound.min.js"></script>
+  <script src="audio-memory.js?v=20261209-3"></script>
+</head>
+<body>
+  <div id="sketch"></div>
+  <header><span id="label"></span><span id="time">0:00</span></header>
+  <p id="status" role="status"></p>
+  <p id="fragment"></p>
+  <footer>
+    <div class="track"><div id="progress"></div></div>
+    <nav aria-label="Memory playback">
+      <button id="previous"></button>
+      <button id="play" disabled aria-pressed="false"></button>
+      <button id="next"></button>
+    </nav>
+  </footer>
+</body>
+</html>
