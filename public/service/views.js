@@ -388,7 +388,7 @@ function scienceView() {
         <p class="database-eyebrow">${t('science.protocolLabel')}</p>
         <h2>${t('science.protocolHeading')}</h2>
         <div class="science-steps">${['One', 'Two', 'Three'].map(step => `<article><h3>${t('science.step' + step + 'Heading')}</h3><p>${t('science.step' + step + 'Text')}</p></article>`).join('')}</div>
-        <p class="science-research-note">${t('science.researchNote')}</p>
+        <p class="science-research-note">${t('science.researchNote')} <a href="${t('science.researchLinkUrl')}" target="_blank" rel="noopener noreferrer">${t('science.researchLinkLabel')}</a>.</p>
       </section>
       ${button('science.back', 'home', 'secondary')}
     </div>

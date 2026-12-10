@@ -1792,8 +1792,14 @@ body[data-page="home"] .database-main {
   margin: auto;
 }
 .science-heading {
-  max-width: 690px;
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  padding: 0;
   margin-bottom: 36px;
+  border: 0;
+  text-align: left;
 }
 .science-heading h1 {
   font:
@@ -1801,6 +1807,11 @@ body[data-page="home"] .database-main {
     sans-serif;
   letter-spacing: -1.5px;
   margin: 14px 0 20px;
+}
+.science-heading > p {
+  max-width: 680px;
+  margin-left: 0;
+  margin-right: 0;
 }
 .science-page p {
   line-height: 1.8;
@@ -1845,9 +1856,20 @@ body[data-page="home"] .database-main {
   font-size: 25px;
 }
 .science-foundation article {
-  padding-top: 12px;
-  border-top: 1px solid #e4dce1;
-  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(91, 62, 78, 0.08);
+  border-radius: 4px;
+  margin-top: 12px;
+  box-shadow: 0 8px 22px rgba(67, 43, 58, 0.04);
+}
+.science-foundation article:nth-of-type(1) {
+  background: #f3ecf5;
+}
+.science-foundation article:nth-of-type(2) {
+  background: #ece2f0;
+}
+.science-foundation article:nth-of-type(3) {
+  background: #e5d8ea;
 }
 .science-page h3 {
   font-size: 13px;
@@ -1859,19 +1881,43 @@ body[data-page="home"] .database-main {
 }
 .science-protocol {
   margin: 42px 0 28px;
-  border-top: 1px solid #dfd5dc;
-  padding-top: 28px;
+  padding-top: 8px;
 }
 .science-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 14px;
   margin-top: 28px;
+}
+.science-steps article {
+  min-height: 190px;
+  padding: 20px;
+  border: 1px solid rgba(91, 62, 78, 0.08);
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(67, 43, 58, 0.04);
+}
+.science-steps article:nth-child(1) {
+  background: #f3ecf5;
+}
+.science-steps article:nth-child(2) {
+  background: #ece2f0;
+}
+.science-steps article:nth-child(3) {
+  background: #e5d8ea;
 }
 .science-research-note {
   font-size: 11px !important;
   max-width: 800px;
   padding-top: 15px;
+}
+.science-research-note a {
+  color: #694957;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.science-research-note a:hover,
+.science-research-note a:focus-visible {
+  color: #382330;
 }
 @media (max-width: 1000px) {
   .science-intro {
@@ -1882,6 +1928,9 @@ body[data-page="home"] .database-main {
   .science-steps {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  .science-steps article {
+    min-height: 0;
   }
   .brain-viewer {
     height: 340px;
