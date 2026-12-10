@@ -54,7 +54,7 @@ function loginView() {
     <section class="saved-login">
       <div class="saved-login-content">
         <div class="saved-profile" aria-label="${t('login.profileLabel', copy.account)}">
-          <img class="profile-image" src="${t('account.avatar')}" alt="${t('login.avatarAlt')}">
+          <img class="profile-image" src="${asset(text('account.avatar'))}" alt="${t('login.avatarAlt')}">
           <h1>${t('account.username')}</h1>
         </div>
 
