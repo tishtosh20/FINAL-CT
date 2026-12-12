@@ -1,8 +1,13 @@
-// CONTENT: /site-text.json and ./memories.json
+// Member-service controller
+// -------------------------
+// CONTENT: ../site-text.json and ./memories.json
 // LAYOUT:  ./views.js
 // STYLES:  ./styles.css
+// This file owns temporary session state, data validation, navigation, and user
+// events. It never writes records back to disk or to an external database.
 
 const app = document.querySelector('#app');
+// Resolve assets from public/, including when GitHub Pages adds /FINAL-CT/.
 const siteRoot = new URL('../', window.location.href);
 let copy;
 let memories = [];

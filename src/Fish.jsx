@@ -4,7 +4,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 // The eye mesh in this asset is oversized and floats in front of the snout.
 // Fit each eye to the actual head surface, then attach both to the head bone.
-// This avoids moving vertices underneath the existing skin weights. -using codex to fix this because i couldnt adjust it in blender
+// This repairs the exported asset at runtime without changing its body skinning.
 function fitEyesToHead(model) {
   const eyes = model.getObjectByName("Circle001_0");
   const body = model.getObjectByName("Circle_0");
@@ -163,7 +163,7 @@ export default function Fish({ paused }) {
         const center = box.getCenter(new THREE.Vector3());
         model.position.sub(center);
         const normalized = new THREE.Group();
-        // #setting the size
+        // Normalize the imported model before the parent group follows its path.
         normalized.scale.setScalar(1.5 / Math.max(size.x, size.y, size.z));
         normalized.add(model);
         fish.add(normalized);

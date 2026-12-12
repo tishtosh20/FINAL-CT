@@ -5,6 +5,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import './brain.css';
 
+// Standalone Three.js viewer embedded by the Science page. OrbitControls handles
+// rotation and zoom; the effect cleanup releases every GPU and browser resource.
 function Brain() {
   const mount = useRef(null);
   const [status, setStatus] = useState('Loading brain model…');
@@ -30,6 +32,7 @@ function Brain() {
     light.position.set(3, 4, 5);
     scene.add(light);
     let model, disposed = false, frame;
+    // Three.js does not automatically release GPU buffers or texture memory.
     function dispose(object) {
       object.traverse(part => {
         if (!part.isMesh) return;

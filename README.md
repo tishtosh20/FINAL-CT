@@ -1,111 +1,229 @@
-# Khama
+# Khama — Speculative Memory Archive
 
-A React landing page with one animated guppy and a memory-service experience.
+Khama is an interactive speculative-fiction website about selective memory removal. The project presents a fictional employer-sponsored service where a user can review, release, and retrieve personal memories. It combines a calm corporate interface with moments of unease to question consent, privacy, emotional care, and control over personal history.
 
-## Run the website
+The experience includes:
+
+- an animated 3D landing page;
+- a demo member login;
+- a searchable memory database;
+- flagged-memory review and consent screens;
+- release and retrieval sequences;
+- p5.js audio-reactive memory visualizers;
+- a Three.js brain viewer and a fictional science page.
+
+This is a front-end prototype. It does not have a real database, account system, medical service, or permanent data storage.
+
+## Technology
+
+- **React 19** builds the landing page and 3D entry experience.
+- **Vite 6** runs the development server and creates the production build.
+- **Three.js** renders the animated fish and rotating brain models.
+- **p5.js and p5.sound** power the audio-memory visualizers and sound filters.
+- **Web Audio API** handles the meditation loop and navigation bell.
+- **HTML, CSS, and JavaScript** build the member service interface.
+- **JSON** stores editable interface text and memory records.
+- **GitHub Actions and GitHub Pages** build and host the public site.
+
+## Run the project locally
+
+Install the dependencies once:
 
 ```sh
 npm install
+```
+
+Start the development server:
+
+```sh
 npm run dev
 ```
 
-Open the local address Vite prints. Save your changes and refresh the page. Open the site through this server rather than double-clicking index.html.
+Open the address printed by Vite. Do not open `index.html` by double-clicking it because the JSON, audio, and model files need to be served through HTTP.
 
-## Edit the text
-
-### `public/site-text.json`
-
-This is the main file for interface wording. Its sections follow the experience:
-
-- `brand`: Khama’s name and browser title.
-- `account`: username, name, plan, avatar path, and demo password.
-- `landing`: tagline, Login button, and sound controls.
-- `login`: password placeholder, Sign in button, show/hide labels, and error message.
-- `navigation`: sidebar labels.
-- `database`: heading, catalogue label, search, sorting, column headings, and notes.
-- `common`: shared buttons and status labels.
-- `memory`, `consent`, `keep`: the memory review and release decision.
-- `releasing`, `released`, `retrieving`, `restored`: procedure screens.
-- `audit`: comparison headings and log labels.
-- `loading`, `pageTitles`: loading messages and browser tab titles.
-
-For example, change `account.username` to rename the saved user throughout the interface. The catalogue text uses `{username}`, so it automatically follows the account name. The login profile label also supports `{name}`.
-
-Keep JSON keys such as `heading` and `username` unchanged. Edit their values. Use double quotes and no trailing commas. Keep `account.password` a demo value only: this is not real authentication.
-
-### `public/service/memories.json`
-
-One object per memory:
-
-- `id`: unique record ID.
-- `date`: `YYYY-MM-DD`.
-- `title`, `category`, `tone`: database content.
-- `text`: original memory and narration.
-- `flagged`: `true` marks a record for review.
-- `state`: initial status, normally `Available`.
-- `restoredText`: altered memory returned after retrieval.
-- `audit`: sponsor, policy, edit, and disclosure details.
-
-Release and retrieval change the current browser session only. Refreshing reloads the initial data from this file.
-
-## Edit the layout and appearance
-
-- `public/service/views.js`: readable HTML templates, with a separate function for each screen.
-- `public/service/styles.css`: member-page and login styles, formatted one property per line.
-- `public/service/app.js`: loading, navigation, search, login, and procedure logic.
-- `src/main.jsx`: React landing-page layout and audio.
-- `src/style.css`: landing-page styles, formatted one property per line.
-- `src/Fish.jsx`: fish size, path, fins, depth, and eye adjustment.
-
-In page templates, `t('database.heading')` reads `database.heading` from site-text.json. Template text is escaped so punctuation and HTML characters can be edited safely.
-
-The root `app.js` and `styles.css` are old reference copies. They do not control the live member site. Do not edit generated files inside `dist/`.
-
-## Build for sharing
+Create and test a production build with:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Publish the generated `dist` folder. After publishing, JSON changes must also be included in a new build/deployment. No backend, real accounts, or personal data storage are involved.
+## File organization
 
-## Assets and attribution
+```text
+FINAL-CT/
+├── .github/workflows/deploy.yml   # Builds and deploys the site to GitHub Pages
+├── index.html                     # React landing-page entry document
+├── fish.html                      # Separate Three.js fish entry document
+├── brain.html                     # Separate Three.js brain entry document
+├── package.json                   # Dependencies and npm commands
+├── vite.config.js                 # Vite inputs and GitHub Pages base path
+│
+├── src/                           # React and Three.js source code
+│   ├── main.jsx                   # Landing page, music, bell, and service iframe
+│   ├── style.css                  # Landing-page appearance and transition
+│   ├── Fish.jsx                   # Loads, repairs, and animates the guppy model
+│   ├── HomeFish.jsx               # Fish used on the member home page
+│   ├── home-fish.css              # Member-home fish presentation
+│   ├── Brain.jsx                  # Loads and displays the rotating brain model
+│   └── brain.css                  # Brain-viewer presentation
+│
+├── public/                        # Files copied directly into the production build
+│   ├── site-text.json             # Editable wording for the entire interface
+│   ├── login-profile.jpg          # Saved member profile image
+│   ├── guppy_fish.glb             # Animated fish model
+│   ├── brain.glb                  # Optimized brain model used by the site
+│   ├── human_brain.glb            # Original downloaded brain-model file
+│   ├── meditation-khama.mp3       # Landing-page background music
+│   ├── bell.mp3                   # Login and navigation sound
+│   ├── CREDITS.txt                # Asset sources and licenses
+│   │
+│   ├── audio/                     # Original memory recordings
+│   │   ├── chips.m4a
+│   │   ├── eva-laughing.m4a
+│   │   ├── family-call.m4a
+│   │   ├── friend-call.mp3
+│   │   └── pier-walk.mp3
+│   │
+│   ├── vendor/                    # Local p5.js and p5.sound libraries
+│   │   ├── p5.min.js
+│   │   └── p5.sound.min.js
+│   │
+│   └── service/                   # Member login and memory archive
+│       ├── index.html             # Member-service document and script order
+│       ├── app.js                 # Data loading, state, navigation, and events
+│       ├── views.js               # HTML templates for every service screen
+│       ├── styles.css             # Login, database, memory, consent, and science styles
+│       ├── memories.json          # Memory records and per-memory playback settings
+│       ├── audio-memory.html      # p5 audio-player document
+│       ├── audio-memory.js        # Audio loading, filters, cues, and p5 drawings
+│       ├── audio-memory.css       # Audio-player layout and appearance
+│       ├── sensory-memory.js      # Quiet text-only canvas fallback visualizer
+│       └── navigation-sound.js    # Shared navigation bell
+│
+└── work/                          # Development and inspection utilities; not site content
+```
 
-- `public/guppy_fish.glb`: supplied animated fish.
-- `public/login-profile.jpg`: saved-profile image.
-- `public/meditation-khama.mp3`: looping music.
-- `public/bell.mp3`: login sound.
+The root-level `app.js` and `styles.css` are older reference copies. The active member-service code lives in `public/service/`. Generated files inside `dist/` should not be edited because Vite recreates them during every build.
 
-“Guppy Fish” by BlueMesh: https://sketchfab.com/VapTor
-Source: https://sketchfab.com/3d-models/guppy-fish-21e14e4b961e406385539f79eacdb1dc
-License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-Adaptations include size, orientation, head-attached eyes, and a custom swimming path. Attribution also accompanies the site in public/CREDITS.txt.
+## How the experience is connected
 
-## Member home and sync
+1. `index.html` starts `src/main.jsx`.
+2. The landing page loads the fish from `src/Fish.jsx`, text from `public/site-text.json`, and the meditation and bell audio from `public/`.
+3. Selecting **Login** opens `public/service/index.html` inside an iframe.
+4. `public/service/app.js` loads `site-text.json` and `memories.json`, validates them, and controls the current screen.
+5. `public/service/views.js` turns the current state into HTML.
+6. Memories with an `audio` field open `audio-memory.html`, which runs the p5 sketch in `audio-memory.js`.
+7. The Science page embeds `brain.html`, which runs `src/Brain.jsx`.
 
-Signing in now opens the dark member home page. Edit its headings, sync labels, and employer-sponsorship paragraph under `home` in `public/site-text.json`. Change `account.employer` to rename the sponsor everywhere that paragraph uses `{employer}`.
+## Where to edit content
 
-The Sync memories button re-reads `public/service/memories.json` and updates the record counts. It preserves any release/restoration changes from the current session. It does not connect to hardware or an external service. Home and Memory database are available through the sidebar.
+### Interface text
 
-## Science page
-The sidebar's Explore the science page is in `public/service/views.js`; its editable text is under `science` in `public/site-text.json`. The brain is a credited Sketchfab iframe and requires internet. Downloading the asset from Sketchfab requires an authenticated account; no local brain asset has been downloaded.
+Edit `public/site-text.json`. This file contains the landing page, login, navigation, database, consent, release, retrieval, audit, science, sensory-playback, and error text.
 
-Research foundations describe established memory concepts. The 2042 Khama protocol and non-invasive selective light treatment are fictional advances within the project world, not existing clinical capabilities.
+Keep the JSON property names unchanged and edit only their string values. JSON requires double quotes and does not allow comments or trailing commas.
 
-### Local brain viewer and music loop
-The science viewer now loads `/brain.glb` through Three.js in `src/Brain.jsx`. Place the downloaded GLB in `public/brain.glb`. The model has not been downloaded yet; Sketchfab requires an authenticated download. The viewer shows a pending-model message until the asset is supplied. The earlier embedded-viewer note above is superseded.
+Examples:
 
-Background music is decoded once and blended over a four-second tail/head overlap into a gapless Web Audio loop. The audio context persists across member navigation.
+- `account.username` changes the saved member name.
+- `account.password` changes the demo password.
+- `science.heading` changes “The science of letting go.”
+- `sensory.label` changes “RECOLLECTION / SENSORY PLAYBACK.”
+- `releasing` contains the text shown during memory release.
 
-The downloaded brain model is now installed at `public/human_brain.glb` and loaded by `src/Brain.jsx`. The pending-model instructions above are superseded.
+The demo password is visible in the source and is not secure authentication.
 
-Viewer loads `public/brain.glb`, converted from the untouched `public/human_brain.glb` for current Three.js material support.
+### Memory records
 
-## p5 audio memory (current implementation)
-The family call is now a standalone p5.js + p5.sound sketch embedded in the memory page.
-- `public/service/audio-memory.js`: edit `settings` at the top; `drawCircles()` for rings; `showWords()` for fading words.
-- `public/service/audio-memory.css`: background, typography, buttons.
-- `public/service/memories.json`: audio path and `wordCues` (seconds, word, optional x/y percentages).
-- `public/service/audio-memory.html`: sketch wrapper, loads local libraries from `public/vendor/`.
-Preview directly at `/service/audio-memory.html?id=0604-003` using Vite. No p5 account, upload, or CDN needed. The original call stays untouched. Earlier raw Web Audio implementation notes are superseded.
+Edit `public/service/memories.json`. Each object represents one memory.
+
+Common fields include:
+
+- `id`: unique record identifier;
+- `date`: date in `YYYY-MM-DD` format;
+- `title`, `category`, and `tone`: database labels;
+- `text`: the original memory text;
+- `flagged`: whether the record needs review;
+- `state`: usually `Available` when the page loads;
+- `audio`: recording path relative to `public/`;
+- `wordCues`: timed words and optional screen positions;
+- `playback`: per-memory visual and audio settings;
+- `restoredText`: altered text returned after retrieval;
+- `restoredPlayback`: calmer settings used after retrieval;
+- `audit`: fictional sponsor and procedure information.
+
+Release and retrieval only change the current browser session. Reloading the page restores the values stored in `memories.json`.
+
+### Audio and visualizer settings
+
+Use `public/service/memories.json` for changes that should affect only one memory. The `playback` object can control muffling, volume, echo, shapes, particles, color behavior, and other visualizer settings.
+
+Use `public/service/audio-memory.js` for behavior shared by all audio memories:
+
+- `settings` contains default values;
+- `prepareSound()` creates the filter, echo, limiter, and analyser chain;
+- `draw()` coordinates the p5 animation with the recording;
+- the drawing functions create contours, figures, particles, wave lines, and timed word cues.
+
+Lower low-pass filter values create stronger muffling. Audio paths should begin with `/audio/` in `memories.json`; the site converts them to deployment-safe URLs.
+
+### Layout and color
+
+- Edit `public/service/styles.css` for the member service.
+- Edit `src/style.css` for the landing page.
+- Edit `public/service/audio-memory.css` for the p5 playback screen.
+- Edit `src/brain.css` and `src/home-fish.css` for the 3D iframe views.
+
+## Code comments
+
+Comments are used to explain responsibilities, unusual implementation choices, data flow, accessibility behavior, and cleanup—not to repeat what a line of code already says.
+
+Important examples include:
+
+- why the fish eye geometry is repaired after loading;
+- why the meditation audio is decoded and crossfaded;
+- how `app.js` separates data, view templates, and interaction state;
+- why p5 audio is disconnected before it enters the custom filter chain;
+- how memory-specific settings override the visualizer defaults;
+- why Three.js scenes dispose of geometry, materials, textures, and animation frames.
+
+## AI-assisted development
+
+AI was used as a development assistant for debugging, code organization, accessibility, visual iteration, deployment setup, and documentation. Suggestions were reviewed in the running site and adjusted to match the project’s visual and conceptual goals.
+
+Representative prompts used during development include:
+
+- “Make the flagged memories use stronger warning-red styling and a dark distress page.”
+- “Why aren’t my word cues showing up?”
+- “How do I muffle the audio in Time in Class?”
+- “Make this page more comforting and add a long terms-and-conditions dropdown that has to be opened before accepting.”
+- “On retrieving the memory, keep it the same as the old memory, make the visualizer calmer, and change the returned text.”
+- “Make the figures in Laughing Fit equal-sized with large pulsing yellow particles.”
+- “Fix the missing audio paths and explain why the other recordings are not playing.”
+- “Instead of separating the science sections with lines, make colored rectangles behind them.”
+- “Set up the files needed to deploy the Vite project to GitHub Pages.”
+
+AI-generated or AI-assisted code is not treated as automatically correct. The project was repeatedly checked with production builds, browser testing, audio playback testing, and manual visual review.
+
+## Build and deployment
+
+The Vite base path is `/FINAL-CT/`, matching the GitHub repository name. `.github/workflows/deploy.yml` runs when changes are pushed to `main`, installs the locked dependencies, builds the project, and publishes `dist/` to GitHub Pages.
+
+To publish changes:
+
+```sh
+git add .
+git commit -m "Describe the change"
+git push origin main
+```
+
+The hosted site is:
+
+https://tishtosh20.github.io/FINAL-CT/
+
+## Credits and research note
+
+Asset attribution and licenses are listed in `public/CREDITS.txt`. The Science page links to its external brain-model attribution and to a published rat-memory optogenetics study.
+
+The memory-service company, the 2042 protocol, non-invasive selective memory removal, and its employer-sponsored care system are fictional. The project uses real neuroscience concepts as the foundation for speculative design; it does not describe a currently available medical treatment.

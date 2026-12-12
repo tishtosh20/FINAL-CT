@@ -1,4 +1,5 @@
-// EDIT THESE: sound, contour shapes, and memory fragments.
+// Shared p5 playback defaults. A memory's `playback` object in memories.json can
+// override these values without changing the visualizer for every other record.
 const settings = {
   muffle: 300, // Lower = harder to understand.
   extraMuffle: 260,
@@ -33,6 +34,7 @@ const siteRoot = new URL('../', window.location.href);
 const asset = path => new URL(String(path).replace(/^\/+/, ''), siteRoot).href;
 
 function preload() {
+  // p5 preload blocks setup until both editable JSON files are available.
   records = loadJSON("./memories.json");
   copy = loadJSON(asset("site-text.json"));
 }
@@ -92,6 +94,8 @@ function setLoadingState(message = copy.sensory.loadingAudio) {
 }
 
 function loadMemorySound(attempt = 0) {
+  // A short retry handles slow iframe or GitHub Pages asset startup without
+  // requiring the visitor to reload the entire archive.
   setLoadingState(attempt ? copy.sensory.retryingAudio : copy.sensory.loadingAudio);
   statusText.textContent = attempt ? copy.sensory.retryingAudio : copy.loading.message;
   song = loadSound(asset(memory.audio), prepareSound, (error) => {

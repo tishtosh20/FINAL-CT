@@ -3,9 +3,13 @@ import { createRoot } from 'react-dom/client';
 import Fish from './Fish.jsx';
 import './style.css';
 
+// Vite changes BASE_URL in production, so every public asset is resolved through
+// this helper instead of assuming that the site is hosted at the domain root.
 const baseUrl = import.meta.env.BASE_URL;
 const assetUrl = path => `${baseUrl}${String(path).replace(/^\/+/, '')}`;
 
+// The React layer owns only the landing experience. The member archive remains
+// isolated in an iframe so its plain-JavaScript state and styles cannot leak out.
 function App() {
   const [siteText, setSiteText] = useState(null);
   const [contentError, setContentError] = useState(false);

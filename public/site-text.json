@@ -93,6 +93,7 @@
     "originalLabel": "STORED RECOLLECTION",
     "restoredLabel": "RESTORED RECOLLECTION"
   },
+
   "consent": {
     "label": "GUIDED RELEASE",
     "heading": "You don’t have to carry this tomorrow.",
@@ -123,6 +124,7 @@
     "checkbox": "I have opened and reviewed these terms, and I authorize release of this selected memory.",
     "error": "Open the terms and select the acknowledgement before continuing."
   },
+
   "keep": {
     "heading": "Your memory stays with you.",
     "description": "No changes have been made to this record.",
@@ -177,6 +179,7 @@
     "errorHeading": "Unable to load the site content.",
     "retry": "Try again"
   },
+
   "pageTitles": {
     "login": "Sign in",
     "dashboard": "Memory database",
@@ -191,6 +194,7 @@
     "home": "Home",
     "science": "Explore the science"
   },
+
   "home": {
     "eyebrow": "YOUR PERSONAL CARE SPACE",
     "heading": "A lighter tomorrow starts here, {name}.",
@@ -211,6 +215,7 @@
     "notSynced": "Your account is ready to sync.",
     "justNow": "Just now"
   },
+
   "science": {
     "eyebrow": "KHAMA RESEARCH / NEURAL CARE",
     "heading": "The science of letting go.",
@@ -241,8 +246,9 @@
     "modelLabel": "Interactive brain study",
     "modelCredit": "Human Brain by 3DRT STUDIOS · View / download"
   },
+
   "sensory": {
-    "label": "RECOLLECTION / SENSORY PLAYBACK",
+    "label": "SENSORY PLAYBACK",
     "loadingAudio": "Loading audio…",
     "retryingAudio": "Reconnecting to audio…",
     "retryAudio": "Retry audio",
